@@ -1,0 +1,13 @@
+# Static site: no build step. Netlify serves /terms and /privacy from terms.html / privacy.html.
+[build]
+  publish = "."
+
+[[redirects]]
+  from = "/terms-of-service"
+  to = "/terms"
+  status = 301
+
+[[redirects]]
+  from = "/privacy-policy"
+  to = "/privacy"
+  status = 301
