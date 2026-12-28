@@ -1,6 +1,9 @@
-# Static site: no build step. Netlify serves /terms and /privacy from terms.html / privacy.html.
+# Only the site files listed here are copied to dist and published, so notes such as
+# BRAND.md and IMAGE-PROMPTS.md never go live.
+# Netlify serves /terms and /privacy from terms.html / privacy.html.
 [build]
-  publish = "."
+  command = "rm -rf dist && mkdir dist && cp -r *.html *.css *.js favicon.svg assets dist/"
+  publish = "dist"
 
 [[redirects]]
   from = "/terms-of-service"
